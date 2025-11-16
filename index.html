@@ -1,0 +1,337 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Mama Lina Quality Products — Legendary Edition</title>
+  <meta name="description" content="Mama Lina Quality Products — handcrafted cakes, cupcakes, desserts and a melodic browsing experience.">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-900:#0b0a0d; /* page bg */
+      --card:#151316; /* card bg */
+      --muted:#a8a8ad;
+      --gold:#f6c776;
+      --rose:#ff9fcf;
+      --glass: rgba(255,255,255,0.03);
+      --radius:16px;
+      --max-width:1100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter,system-ui,Segoe UI,Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,var(--bg-900),#0e0d10);color:#eef0f3;-webkit-font-smoothing:antialiased;--webkit-text-size-adjust:100%;}/* CONTAINER */
+.wrap{max-width:var(--max-width);margin:0 auto;padding:20px}
+
+/* NAVBAR */
+header{position:sticky;top:12px;z-index:80}
+.nav{display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.35));backdrop-filter: blur(8px);padding:12px 16px;border-radius:14px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--rose),var(--gold));box-shadow:0 6px 18px rgba(246,199,118,0.12);display:flex;align-items:center;justify-content:center;font-weight:700;color:#111}
+.site-title{font-family:'Playfair Display',serif;font-size:18px;color:var(--gold);font-weight:700}
+.site-sub{font-size:12px;color:var(--muted)}
+nav.primary{display:flex;gap:16px;align-items:center}
+nav.primary a{color:var(--muted);text-decoration:none;font-weight:600;padding:8px;border-radius:10px}
+nav.primary a:hover{color:var(--gold)}
+.hamburger{display:none;background:transparent;border:0;color:var(--muted);font-size:22px}
+
+/* HERO */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;margin-top:18px;align-items:center}
+.hero-card{padding:40px;border-radius:18px;background:linear-gradient(180deg, rgba(255,255,255,0.015), rgba(255,255,255,0.01));box-shadow:0 12px 40px rgba(2,6,23,0.6);overflow:hidden}
+.hero h1{font-family:'Playfair Display',serif;font-size:42px;margin:0 0 12px;color:var(--gold);opacity:0;transform:translateY(10px);animation:fadeUp .8s ease forwards .2s}
+.hero p{color:var(--muted);margin:0 0 18px;opacity:0;transform:translateY(10px);animation:fadeUp .8s ease forwards .35s}
+.hero .actions{display:flex;gap:12px;opacity:0;transform:translateY(10px);animation:fadeUp .8s ease forwards .5s}
+.hero .actions .btn{padding:12px 16px;border-radius:12px;border:0;cursor:pointer;font-weight:700}
+.btn-primary{background:linear-gradient(90deg,var(--rose),var(--gold));color:#111}
+.btn-outline{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted)}
+
+.hero-media{position:relative;border-radius:14px;padding:18px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.04));}
+.hero-media img{width:100%;height:260px;object-fit:cover;border-radius:10px;transform:scale(1.06);transition:transform 8s ease}
+.hero-media:hover img{transform:scale(1.12)}
+
+/* GRID */
+.section{margin-top:34px;opacity:0;transform:translateY(12px);transition:all .8s ease}
+.section.visible{opacity:1;transform:none}
+.section h2{font-family:'Playfair Display',serif;font-size:26px;color:var(--rose);margin-bottom:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:18px}
+
+/* CARD EFFECTS */
+.card{background:var(--card);border-radius:14px;padding:12px;overflow:hidden;position:relative;cursor:pointer;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.9,.3,1), box-shadow .35s}
+.card::after{content:'';position:absolute;inset:0;border-radius:12px;padding:2px;background:linear-gradient(120deg, rgba(255,159,207,0.06), rgba(246,199,118,0.04));pointer-events:none;mix-blend-mode:overlay;opacity:0;transition:opacity .35s}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:10px;display:block}
+.card h3{margin:10px 0 4px;color:var(--gold);font-size:16px}
+.card p{margin:0;color:var(--muted);font-size:13px}
+.card .meta{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.card .view{background:linear-gradient(90deg,var(--rose),var(--gold));padding:8px 12px;border-radius:10px;color:#111;font-weight:700;border:0;transform:translateY(12px);opacity:0;transition:all .35s}
+.card:hover{transform:translateY(-10px) rotateX(3deg);box-shadow:0 18px 40px rgba(246,199,118,0.07)}
+.card:hover::after{opacity:1}
+.card:hover .view{transform:none;opacity:1}
+
+/* MUSIC PLAYER (fixed bottom) */
+.player{position:fixed;left:12px;right:12px;bottom:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(0,0,0,0.5));backdrop-filter:blur(8px);padding:12px;border-radius:12px;display:flex;align-items:center;gap:12px;z-index:90;border:1px solid rgba(255,255,255,0.04)}
+.player .info{flex:1}
+.player .info p{margin:0;font-weight:700;color:var(--gold);font-size:14px}
+.player .controls{display:flex;align-items:center;gap:8px}
+.player audio{width:220px}
+
+/* GOLD WAVE */
+.wave{
+  height:6px;border-radius:10px;overflow:hidden;background:linear-gradient(90deg, rgba(246,199,118,0.08), rgba(255,159,207,0.06));position:relative;margin-top:8px
+}
+.wave::before{content:'';position:absolute;left:-40%;top:0;bottom:0;width:40%;background:linear-gradient(90deg, rgba(246,199,118,0.35), rgba(255,159,207,0.45));animation:wave 3s linear infinite}
+
+@keyframes wave{0%{left:-40%}100%{left:140%}}
+
+/* Footer */
+footer{margin-top:40px;padding:18px;border-radius:12px;text-align:center;color:var(--muted);background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);box-shadow:0 8px 30px rgba(0,0,0,0.6)}
+footer .creator{color:var(--gold);font-weight:700;text-shadow:0 6px 24px rgba(246,199,118,0.06);}
+
+/* Animations */
+@keyframes fadeUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .hero-media img{height:220px}
+  .hero-card{padding:28px}
+  nav.primary{display:none}
+  .hamburger{display:block}
+}
+@media (max-width:520px){
+  .card img{height:140px}
+  .player audio{width:140px}
+}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="nav" role="navigation" aria-label="Main navigation">
+        <div class="brand">
+          <div class="logo">ML</div>
+          <div>
+            <div class="site-title">Mama Lina Quality Products</div>
+            <div class="site-sub">Cakes • Cupcakes • Sweet Tunes</div>
+          </div>
+        </div><nav class="primary" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#menu">Menu</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <button class="hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="hero-card">
+      <h1>Sweet cakes. Warm music. Timeless memories.</h1>
+      <p>Mama Lina Quality Products brings you handcrafted cakes baked with care and paired with a calm melodic atmosphere as you choose your perfect treat.</p>
+      <div class="actions">
+        <button class="btn btn-primary" onclick="document.getElementById('menu').scrollIntoView({behavior:'smooth'})">Explore Cakes</button>
+        <button class="btn btn-outline" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Order Now</button>
+      </div>
+    </div>
+
+    <div class="hero-media" aria-hidden="true">
+      <img src="huge.jpeg" alt="Cakes on table">
+    </div>
+  </section>
+
+  <section id="menu" class="section">
+    <h2>Our Signature Cakes</h2>
+    <div class="grid" id="grid">
+      <!-- 10 cards -->
+      <div class="card" data-name="Chocolate Delight" data-price="20">
+        <img src="Delight.jpeg" alt="Chocolate Delight">
+        <h3>Chocolate Delight</h3>
+        <p>Rich chocolate sponge with silky ganache.</p>
+        <div class="meta"><div class="muted">From $20</div><button class="view" onclick="openModal(event)">View Details</button></div>
+      </div>
+
+      <div class="card" data-name="Vanilla Dream" data-price="18">
+        <img src="Vanilla.jpeg" alt="Vanilla Dream">
+        <h3>Vanilla Dream</h3>
+        <p>Light vanilla sponge with buttercream roses.</p>
+        <div class="meta"><div class="muted">From $18</div><button class="view" onclick="openModal(event)">View Details</button></div>
+      </div>
+
+      <div class="card" data-name="Red Velvet" data-price="25">
+        <img src="RedVelvet.jpeg" alt="Red Velvet">
+        <h3>Red Velvet</h3>
+        <p>Velvety sponge with cream cheese frosting.</p>
+        <div class="meta"><div class="muted">From $25</div><button class="view" onclick="openModal(event)">View Details</button></div>
+      </div>
+
+      <div class="card" data-name="Strawberry Bliss" data-price="22">
+        <img src="strawberry.jpeg" alt="Strawberry Bliss">
+        <h3>Strawberry Bliss</h3>
+        <p>Fresh strawberries and whipped cream layers.</p>
+        <div class="meta"><div class="muted">From $22</div><button class="view" onclick="openModal(event)">View Details</button></div>
+      </div>
+
+      <div class="card" data-name="Blueberry Heaven" data-price="20">
+        <img src="Blueberry.jpeg" alt="Blueberry Heaven">
+        <h3>Blueberry Heaven</h3>
+        <p>Blueberry compote and lemon cream layers.</p>
+        <div class="meta"><div class="muted">From $20</div><button class="view" onclick="openModal(event)">View Details</button></div>
+      </div>
+
+      <div class="card" data-name="Caramel Crunch" data-price="24">
+        <img src="Caramel.jpeg" alt="Caramel Crunch">
+        <h3>Caramel Crunch</h3>
+        <p>Crispy caramel shards and silky filling.</p>
+        <div class="meta"><div class="muted">From $24</div><button class="view" onclick="openModal(event)">View Details</button></div>
+      </div>
+
+      <div class="card" data-name="Rainbow Cake" data-price="30">
+        <img src="Rainbow.jpeg" alt="Rainbow Cake">
+        <h3>Rainbow Cake</h3>
+        <p>Fun layers with colourful buttercream.</p>
+        <div class="meta"><div class="muted">From $30</div><button class="view" onclick="openModal(event)">View Details</button></div>
+      </div>
+
+      <div class="card" data-name="Lemon Fresh" data-price="18">
+        <img src="Lemon.jpeg" alt="Lemon Fresh">
+        <h3>Lemon Fresh</h3>
+        <p>Bright lemon curd with light cream.</p>
+        <div class="meta"><div class="muted">From $18</div><button class="view" onclick="openModal(event)">View Details</button></div>
+      </div>
+
+      <div class="card" data-name="Coconut Cream" data-price="19">
+        <img src="Coconut.jpeg" alt="Coconut Cream">
+        <h3>Coconut Cream</h3>
+        <p>Soft coconut sponge with cream topping.</p>
+        <div class="meta"><div class="muted">From $19</div><button class="view" onclick="openModal(event)">View Details</button></div>
+      </div>
+
+      <div class="card" data-name="Black Forest" data-price="26">
+        <img src="forest.jpeg" alt="Black Forest">
+        <h3>Black Forest</h3>
+        <p>Chocolate layers with cherries & cream.</p>
+        <div class="meta"><div class="muted">From $26</div><button class="view" onclick="openModal(event)">View Details</button></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="about" class="section">
+    <h2>About Mama Lina</h2>
+    <p style="color:var(--muted);max-width:760px">Mama Lina started in a small kitchen with one simple belief: every celebration deserves a handcrafted cake made with care. We use fresh ingredients, thoughtful decorations, and a sprinkle of music to make choosing your cake a beautiful moment.</p>
+  </section>
+
+  <section id="contact" class="section">
+    <h2>Contact & Orders</h2>
+    <p style="color:var(--muted)">Order by WhatsApp or call: <strong>+255 700 123 456</strong> — Email: <a href="mailto:orders@mamalina.example" style="color:var(--gold)">orders@mamalina.example</a></p>
+  </section>
+
+</main>
+
+<footer>
+  <div>© <span id="year"></span> Mama Lina Quality Products</div>
+  <div class="creator">Created by Redd — Pro IT Legend</div>
+</footer>
+
+  </div>  <!-- Fixed Music Player -->  <div class="player" role="region" aria-label="Music player">
+    <div class="info">
+      <p>Now Playing: Mama Lina's Cafe</p>
+      <div class="wave" aria-hidden="true"></div>
+    </div>
+    <div class="controls">
+      <button id="playPause" aria-label="Play or pause" title="Play/Pause">▶</button>
+      <audio id="audio" preload="auto" loop autoplay>
+        <source src="MamaLina.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+      </audio>
+    </div>
+  </div>  <!-- Modal (simple) -->  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(2,6,23,0.6);z-index:100">
+    <div style="background:var(--card);padding:18px;border-radius:14px;max-width:520px;width:94%">
+      <div style="display:flex;justify-content:space-between;align-items:center"><div id="m-title" style="font-weight:800;color:var(--gold)"></div><button onclick="closeModal()" style="background:transparent;border:0;color:var(--muted);font-size:20px">✕</button></div>
+      <p id="m-desc" style="color:var(--muted);margin-top:8px"></p>
+      <div style="display:flex;gap:8px;margin-top:12px">
+        <input id="qty" type="number" min="1" value="1" style="padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;width:100px">
+        <button onclick="placeOrder()" style="background:linear-gradient(90deg,var(--rose),var(--gold));border:none;padding:10px 16px;border-radius:8px;font-weight:700;color:#111">Place Order</button>
+      </div>
+    </div>
+  </div>  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // mobile menu
+    const ham = document.querySelector('.hamburger');
+    const nav = document.querySelector('nav.primary');
+    ham.addEventListener('click', ()=>{
+      const expanded = ham.getAttribute('aria-expanded') === 'true';
+      ham.setAttribute('aria-expanded', String(!expanded));
+      nav.style.display = expanded ? 'none' : 'flex';
+      nav.style.flexDirection = 'column';
+      nav.style.position = 'absolute';
+      nav.style.right = '18px';
+      nav.style.top = '64px';
+      nav.style.background = 'rgba(11,10,13,0.9)';
+      nav.style.padding = '12px';
+      nav.style.borderRadius = '10px';
+    });
+
+    // reveal on scroll
+    const sections = document.querySelectorAll('.section');
+    const io = new IntersectionObserver(entries=>{
+      entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('visible'); })
+    },{threshold:0.12});
+    sections.forEach(s=>io.observe(s));
+
+    // card tilt effect
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card=>{
+      card.addEventListener('mousemove', (e)=>{
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left; const y = e.clientY - rect.top;
+        const cx = rect.width/2; const cy = rect.height/2;
+        const dx = (x - cx)/(rect.width/2); const dy = (y - cy)/(rect.height/2);
+        card.style.transform = `rotateX(${(-dy*6).toFixed(2)}deg) rotateY(${(dx*6).toFixed(2)}deg) translateZ(0)`;
+      });
+      card.addEventListener('mouseleave', ()=>{ card.style.transform = ''; });
+    });
+
+    // Modal functions
+    const modal = document.getElementById('modal');
+    function openModal(e){
+      e.stopPropagation();
+      const card = e.currentTarget.closest('.card');
+      const name = card.getAttribute('data-name');
+      const price = card.getAttribute('data-price');
+      document.getElementById('m-title').textContent = name + ' — $' + price;
+      document.getElementById('m-desc').textContent = card.querySelector('p').textContent;
+      modal.style.display = 'flex';
+      document.getElementById('qty').value = 1;
+    }
+    function closeModal(){ modal.style.display = 'none'; }
+    function placeOrder(){
+      const qty = document.getElementById('qty').value; const title = document.getElementById('m-title').textContent;
+      closeModal();
+      alert(`Thanks! Your order for ${qty} × ${title} has been received. We'll contact you soon.`);
+    }
+
+    // audio player controls
+    const audio = document.getElementById('audio');
+    const playPause = document.getElementById('playPause');
+    // set initial icon
+    audio.addEventListener('canplay', ()=>{ if(!audio.paused) playPause.textContent = '❚❚'; else playPause.textContent = '▶'; });
+    playPause.addEventListener('click', ()=>{
+      if(audio.paused){ audio.play(); playPause.textContent='❚❚'; } else { audio.pause(); playPause.textContent='▶'; }
+    });
+
+    // autoplay attempt (mobile browsers often block)
+    document.addEventListener('click', ()=>{ if(audio.paused) audio.play().catch(()=>{}); },{once:true});
+
+    // smooth scroll for top nav
+    document.querySelectorAll('nav.primary a').forEach(a=>{ a.addEventListener('click', (e)=>{ e.preventDefault(); document.querySelector(a.getAttribute('href')).scrollIntoView({behavior:'smooth'}); if(window.innerWidth<980){nav.style.display='none'; ham.setAttribute('aria-expanded','false')} }); });
+
+    // lazyload images (simple)
+    document.querySelectorAll('img').forEach(img=>{ if('loading' in HTMLImageElement.prototype) img.loading='lazy'; });
+  </script></body>
+</html>
